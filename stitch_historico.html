@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlipCalc - History</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#ffb2b7",
+              "inverse-surface": "#2d3133",
+              "tertiary-container": "#590016",
+              "surface-container-lowest": "#ffffff",
+              "inverse-on-surface": "#eff1f3",
+              "surface-dim": "#d8dadc",
+              "surface-bright": "#f7f9fb",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#1e293b",
+              "inverse-primary": "#bcc7de",
+              "surface": "#f7f9fb",
+              "secondary-fixed-dim": "#4edea3",
+              "tertiary": "#330009",
+              "on-secondary-fixed-variant": "#005236",
+              "surface-container": "#eceef0",
+              "outline": "#75777d",
+              "error": "#ba1a1a",
+              "on-surface": "#191c1e",
+              "tertiary-fixed": "#ffdadb",
+              "error-container": "#ffdad6",
+              "on-primary-container": "#8590a6",
+              "surface-container-high": "#e6e8ea",
+              "on-primary-fixed": "#111c2d",
+              "secondary-container": "#6cf8bb",
+              "secondary": "#006c49",
+              "on-primary-fixed-variant": "#3c475a",
+              "primary": "#091426",
+              "on-tertiary-container": "#ff4e69",
+              "on-secondary-fixed": "#002113",
+              "on-tertiary-fixed": "#40000d",
+              "surface-tint": "#545f73",
+              "background": "#f7f9fb",
+              "surface-container-highest": "#e0e3e5",
+              "surface-variant": "#e0e3e5",
+              "surface-container-low": "#f2f4f6",
+              "on-surface-variant": "#45474c",
+              "on-background": "#191c1e",
+              "on-secondary-container": "#00714d",
+              "primary-fixed-dim": "#bcc7de",
+              "on-primary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff",
+              "on-error": "#ffffff",
+              "primary-fixed": "#d8e3fb",
+              "outline-variant": "#c5c6cd",
+              "secondary-fixed": "#6ffbbe",
+              "on-tertiary-fixed-variant": "#92002a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="h-full w-64 hidden lg:flex flex-col fixed left-0 top-0 p-6 bg-[#f2f4f6] dark:bg-[#091426] z-50">
+<div class="mb-10">
+<h1 class="font-headline font-black text-2xl text-primary tracking-tighter">FlipCalc</h1>
+<p class="text-on-primary-container text-xs font-label uppercase tracking-widest mt-1">Precision Curator</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active State Logic: Mapping "History" tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#1e293b]/70 hover:bg-white/50 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1e293b]/70 hover:bg-white/50 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">calculate</span>
+<span class="font-medium text-sm">Calculator</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1e293b]/70 hover:bg-white/50 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-medium text-sm">Inventory</span>
+</a>
+<!-- ACTIVE TAB -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white text-primary rounded-xl shadow-sm transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-medium text-sm">History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1e293b]/70 hover:bg-white/50 transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6">
+<div class="flex items-center gap-3 p-3 bg-surface-container rounded-2xl">
+<div class="w-10 h-10 rounded-full bg-primary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile avatar image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCON7t6RyGoRQGh-ilUhCgEVIpPC_h-Pxif7rvUHvjEHx3rfA8hPeqIMNaGKMAYWrH1lOsin8mg_egFYDk9TgATM3Euq4x23ctvTlAT650lqQ-OZ08X7-EKtZLIALaftty3k8TsvsuNe-JT_NPoFqn32LdZVle_imVx3cXY2gyMUP-6_qMQIEWHIfdHUHtjZOVnRX16rFwEKiPVAGKtbtxUNFnp48pykCkp3J-auJ9JcNgVv14f5Kg1q-_HzYH9jWxW3152FSceBWc"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold truncate">Alex Curator</p>
+<p class="text-xs text-on-surface-variant truncate">Pro Plan</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 min-h-screen pb-24 lg:pb-8">
+<!-- Top Navigation (Mobile/Tablet) -->
+<header class="fixed top-0 w-full z-40 bg-[#f7f9fb]/80 backdrop-blur-md flex justify-between items-center px-6 h-16 border-b border-[#1e293b]/10 lg:hidden">
+<div class="font-headline font-extrabold text-xl text-primary tracking-tighter">FlipCalc</div>
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile avatar image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDORrnko4-M-KfYJOFCEJGL8oYtMoY1z6fJM8rHF5l7eTvZjWNf9g58S2ma19g6rBlZtxiVxXzd5CSfg4PmVgWJ_MW3myPWdJiayjD73UikEV5Pb4QptXoByZxI--xEgxQ7rikqr8aLPccFMHx8lvgTrXVxoN77YMqD4AIKfXG9iVWtodabSixvY8GzG-qzg23DYJNKTqYrdInfpfbseomg_ugDAtcqaoTZnWXkyBK06eb8GMNK7OBNrHx7Uw2uiNVP-b7F_b0JdSE"/>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="pt-20 lg:pt-12 px-6 lg:px-12 max-w-7xl mx-auto">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<h2 class="font-headline font-extrabold text-3xl text-primary tracking-tight">Analysis History</h2>
+<p class="text-on-surface-variant mt-2 max-w-lg">Track and manage your past electronic valuations. Data-driven insights to maximize your inventory turnover.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-high text-on-surface font-semibold rounded-xl hover:bg-surface-container-highest transition-colors text-sm">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Export CSV
+                    </button>
+<button class="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-primary to-primary-container text-white font-bold rounded-xl shadow-lg hover:opacity-90 active:scale-95 transition-all text-sm">
+<span class="material-symbols-outlined text-lg">add</span>
+                        New Analysis
+                    </button>
+</div>
+</div>
+<!-- Filters & Search -->
+<div class="mb-6 flex flex-col sm:flex-row gap-4">
+<div class="relative flex-1 group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest border-none rounded-xl shadow-sm focus:ring-2 focus:ring-primary/10 transition-all text-sm" placeholder="Search by product model or brand..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-3 bg-surface-container-lowest text-on-surface-variant rounded-xl shadow-sm border-none flex items-center gap-2 hover:bg-surface-container-low transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                        Filter
+                    </button>
+<button class="px-4 py-3 bg-surface-container-lowest text-on-surface-variant rounded-xl shadow-sm border-none flex items-center gap-2 hover:bg-surface-container-low transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-lg">sort</span>
+                        Latest
+                    </button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-outline-variant/15">
+<div class="overflow-x-auto no-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 text-xs font-label uppercase tracking-widest text-on-surface-variant">
+<button class="flex items-center gap-1 hover:text-primary transition-colors">
+                                        Date <span class="material-symbols-outlined text-xs">arrow_drop_down</span>
+</button>
+</th>
+<th class="px-6 py-4 text-xs font-label uppercase tracking-widest text-on-surface-variant">Product</th>
+<th class="px-6 py-4 text-xs font-label uppercase tracking-widest text-on-surface-variant text-right">Purchase</th>
+<th class="px-6 py-4 text-xs font-label uppercase tracking-widest text-on-surface-variant text-right">Market Avg</th>
+<th class="px-6 py-4 text-xs font-label uppercase tracking-widest text-on-surface-variant text-right">Est. Profit</th>
+<th class="px-6 py-4 text-xs font-label uppercase tracking-widest text-on-surface-variant text-right">Margin</th>
+<th class="px-6 py-4 text-xs font-label uppercase tracking-widest text-on-surface-variant text-center">Verdict</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5 text-sm text-on-surface-variant">Oct 24, 2023</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">smartphone</span>
+</div>
+<div>
+<p class="font-bold text-sm text-primary">iPhone 15 Pro Max</p>
+<p class="text-xs text-on-surface-variant">256GB • Titanium Blue</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm font-semibold text-right">$850.00</td>
+<td class="px-6 py-5 text-sm font-semibold text-right">$1,150.00</td>
+<td class="px-6 py-5 text-sm font-bold text-secondary text-right">+$245.00</td>
+<td class="px-6 py-5 text-sm font-bold text-secondary text-right">28.8%</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-secondary-container text-on-secondary-container">Excellent</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5 text-sm text-on-surface-variant">Oct 22, 2023</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">laptop_mac</span>
+</div>
+<div>
+<p class="font-bold text-sm text-primary">MacBook Air M2</p>
+<p class="text-xs text-on-surface-variant">8GB/256GB • Space Gray</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm font-semibold text-right">$700.00</td>
+<td class="px-6 py-5 text-sm font-semibold text-right">$820.00</td>
+<td class="px-6 py-5 text-sm font-bold text-secondary text-right">+$102.00</td>
+<td class="px-6 py-5 text-sm font-bold text-secondary text-right">14.5%</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-secondary-container/30 text-secondary">Good</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 (Loss) -->
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-5 text-sm text-on-surface-variant">Oct 21, 2023</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">headphones</span>
+</div>
+<div>
+<p class="font-bold text-sm text-primary">AirPods Max</p>
+<p class="text-xs text-on-surface-variant">Sky Blue • Used (Fair)</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm font-semibold text-right">$380.00</td>
+<td class="px-6 py-5 text-sm font-semibold text-right">$350.00</td>
+<td class="px-6 py-5 text-sm font-bold text-on-tertiary-container text-right">-$45.00</td>
+<td class="px-6 py-5 text-sm font-bold text-on-tertiary-container text-right">-11.8%</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-tertiary-fixed text-on-tertiary-fixed">Loss</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer -->
+<div class="px-6 py-4 flex items-center justify-between border-t border-surface-container">
+<p class="text-xs text-on-surface-variant font-medium">Showing 3 of 42 entries</p>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg hover:bg-surface-container transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="px-3 py-1 rounded-lg bg-primary text-white text-xs font-bold">1</button>
+<button class="px-3 py-1 rounded-lg hover:bg-surface-container text-xs font-medium transition-colors">2</button>
+<button class="px-3 py-1 rounded-lg hover:bg-surface-container text-xs font-medium transition-colors">3</button>
+<button class="p-2 rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State (Hidden by default, shown as an example element) -->
+<div class="hidden mt-12 bg-surface-container-lowest rounded-3xl border border-dashed border-outline-variant p-20 flex flex-col items-center text-center">
+<div class="w-20 h-20 bg-surface-container-low rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant">history</span>
+</div>
+<h3 class="font-headline font-bold text-2xl text-primary mb-2">No history found</h3>
+<p class="text-on-surface-variant max-w-sm mb-8">You haven't performed any flips calculations yet. Start a new analysis to see your profit history here.</p>
+<button class="px-8 py-3 bg-gradient-to-r from-primary to-primary-container text-white font-bold rounded-2xl shadow-xl hover:scale-105 active:scale-95 transition-all">
+                    Start New Analysis
+                </button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full h-20 flex justify-around items-center px-4 pb-safe bg-[#f7f9fb]/90 dark:bg-[#091426]/90 backdrop-blur-xl border-t border-[#1e293b]/5 z-50 lg:hidden shadow-[0_-4px_20px_0_rgba(0,0,0,0.04)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-[#1e293b]/50" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-[10px] font-semibold uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1e293b]/50" href="#">
+<span class="material-symbols-outlined">calculate</span>
+<span class="font-['Inter'] text-[10px] font-semibold uppercase tracking-widest mt-1">Calc</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1e293b]/50" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-['Inter'] text-[10px] font-semibold uppercase tracking-widest mt-1">Stock</span>
+</a>
+<!-- ACTIVE TAB -->
+<a class="flex flex-col items-center justify-center bg-primary text-white rounded-2xl w-14 h-14 scale-110 shadow-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-['Inter'] text-[10px] font-semibold uppercase tracking-widest mt-0.5">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1e293b]/50" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-[10px] font-semibold uppercase tracking-widest mt-1">Specs</span>
+</a>
+</nav>
+</body></html>

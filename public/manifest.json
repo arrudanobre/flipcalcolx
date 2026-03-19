@@ -1,0 +1,17 @@
+{
+  "name": "FlipCalc",
+  "short_name": "FlipCalc",
+  "description": "SaaS de Gestão para Revendedores de Eletrônicos",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#080810",
+  "theme_color": "#00f5a0",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}

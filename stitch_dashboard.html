@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlipCalc Dashboard - Precision Curator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#ffb2b7",
+              "inverse-surface": "#2d3133",
+              "tertiary-container": "#590016",
+              "surface-container-lowest": "#ffffff",
+              "inverse-on-surface": "#eff1f3",
+              "surface-dim": "#d8dadc",
+              "surface-bright": "#f7f9fb",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#1e293b",
+              "inverse-primary": "#bcc7de",
+              "surface": "#f7f9fb",
+              "secondary-fixed-dim": "#4edea3",
+              "tertiary": "#330009",
+              "on-secondary-fixed-variant": "#005236",
+              "surface-container": "#eceef0",
+              "outline": "#75777d",
+              "error": "#ba1a1a",
+              "on-surface": "#191c1e",
+              "tertiary-fixed": "#ffdadb",
+              "error-container": "#ffdad6",
+              "on-primary-container": "#8590a6",
+              "surface-container-high": "#e6e8ea",
+              "on-primary-fixed": "#111c2d",
+              "secondary-container": "#6cf8bb",
+              "secondary": "#006c49",
+              "on-primary-fixed-variant": "#3c475a",
+              "primary": "#091426",
+              "on-tertiary-container": "#ff4e69",
+              "on-secondary-fixed": "#002113",
+              "on-tertiary-fixed": "#40000d",
+              "surface-tint": "#545f73",
+              "background": "#f7f9fb",
+              "surface-container-highest": "#e0e3e5",
+              "surface-variant": "#e0e3e5",
+              "surface-container-low": "#f2f4f6",
+              "on-surface-variant": "#45474c",
+              "on-background": "#191c1e",
+              "on-secondary-container": "#00714d",
+              "primary-fixed-dim": "#bcc7de",
+              "on-primary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff",
+              "on-error": "#ffffff",
+              "primary-fixed": "#d8e3fb",
+              "outline-variant": "#c5c6cd",
+              "secondary-fixed": "#6ffbbe",
+              "on-tertiary-fixed-variant": "#92002a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Desktop Side Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-64 hidden lg:flex flex-col bg-[#f2f4f6] dark:bg-[#091426] p-6 z-40 border-r border-transparent">
+<div class="mb-10">
+<h1 class="font-headline font-black text-2xl text-[#091426] dark:text-[#f7f9fb] tracking-tighter">FlipCalc</h1>
+<p class="text-xs font-label uppercase tracking-widest text-on-primary-container mt-1">Precision Curator</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-[#1e293b] text-[#091426] dark:text-[#f7f9fb] rounded-xl shadow-sm transition-all duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1e293b]/70 dark:text-[#f7f9fb]/70 hover:bg-white/50 dark:hover:bg-[#1e293b]/50 rounded-xl transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">calculate</span>
+<span class="font-medium text-sm">Calculator</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1e293b]/70 dark:text-[#f7f9fb]/70 hover:bg-white/50 dark:hover:bg-[#1e293b]/50 rounded-xl transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-medium text-sm">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1e293b]/70 dark:text-[#f7f9fb]/70 hover:bg-white/50 dark:hover:bg-[#1e293b]/50 rounded-xl transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-medium text-sm">History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1e293b]/70 dark:text-[#f7f9fb]/70 hover:bg-white/50 dark:hover:bg-[#1e293b]/50 rounded-xl transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6">
+<div class="flex items-center gap-3 p-2 bg-surface-container-low rounded-2xl">
+<img alt="User profile avatar" class="w-10 h-10 rounded-full" data-alt="User profile avatar circle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCii_RGCIHKZx4BNUe0m6nN9bxum2goHQboJxcKa72ZFNkl-37HQS-oZpUItvW3AYSZtAlwNtXKODUTD7yqPufjmtgIZ8I2NC1ZFnD8eTyX5e9dN9qZ9QPgJBo4yhIRcRQAW4eA5mRhj9nhe-LBGRCc4K_JuRgUJivY7B0t0fy815EEz9somCp0KHTSf2FVkWRvuPD_5aLNCjaPG3vZs2Bmm7RsJBj6lhe_S8h5zJiMs5c_MZJbGSHOsLrKGlmCqw0iljp4rj2tcKM"/>
+<div class="overflow-hidden">
+<p class="text-sm font-bold truncate">Premium Curator</p>
+<p class="text-xs text-on-surface-variant truncate">Pro Plan</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 min-h-screen pb-24 lg:pb-8">
+<!-- Top App Bar (Mobile & Header) -->
+<header class="sticky top-0 w-full z-30 bg-[#f7f9fb]/80 dark:bg-[#091426]/80 backdrop-blur-md px-6 h-16 flex justify-between items-center border-b border-[#1e293b]/10 dark:border-[#f7f9fb]/10">
+<div class="flex items-center gap-4">
+<span class="lg:hidden font-headline font-extrabold text-xl tracking-tighter">FlipCalc</span>
+<h2 class="hidden lg:block font-headline font-bold text-lg tracking-tight text-[#091426]">Analytics Overview</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex bg-surface-container-low px-3 py-1.5 rounded-full items-center gap-2">
+<span class="text-xs font-label font-bold text-on-surface-variant">RANGE:</span>
+<select class="bg-transparent border-none text-xs font-bold focus:ring-0 cursor-pointer p-0 pr-6">
+<option>This Month</option>
+<option>This Quarter</option>
+<option>This Week</option>
+</select>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#f2f4f6] dark:hover:bg-[#1e293b] transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<div class="p-6 max-w-7xl mx-auto space-y-8">
+<!-- Bento KPI Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Total Profit -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col justify-between min-h-[160px]">
+<div>
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-label font-semibold text-on-surface-variant uppercase tracking-widest">Total Profit</span>
+<span class="text-secondary bg-secondary-container/20 px-2 py-1 rounded-lg text-[10px] font-bold">+12.4%</span>
+</div>
+<h3 class="font-headline text-3xl font-extrabold text-secondary">$8,420</h3>
+</div>
+<div class="h-1 bg-surface-container-low rounded-full overflow-hidden mt-4">
+<div class="h-full bg-secondary w-3/4"></div>
+</div>
+</div>
+<!-- Invested Capital -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col justify-between min-h-[160px]">
+<div>
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-label font-semibold text-on-surface-variant uppercase tracking-widest">Invested Capital</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">account_balance_wallet</span>
+</div>
+<h3 class="font-headline text-3xl font-extrabold text-primary">$24,150</h3>
+</div>
+<p class="text-xs text-on-surface-variant mt-4">Allocated across 42 active units</p>
+</div>
+<!-- Items in Stock -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col justify-between min-h-[160px]">
+<div>
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-label font-semibold text-on-surface-variant uppercase tracking-widest">In Stock</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">inventory</span>
+</div>
+<h3 class="font-headline text-3xl font-extrabold text-primary">18 Units</h3>
+</div>
+<div class="flex gap-1 mt-4">
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary-fixed-dim rounded-full"></div>
+<div class="h-1 flex-1 bg-surface-container-low rounded-full"></div>
+</div>
+</div>
+<!-- Avg Margin -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col justify-between min-h-[160px]">
+<div>
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-label font-semibold text-on-surface-variant uppercase tracking-widest">Avg. Margin</span>
+<span class="text-on-tertiary-container bg-tertiary-fixed/30 px-2 py-1 rounded-lg text-[10px] font-bold">-2.1%</span>
+</div>
+<h3 class="font-headline text-3xl font-extrabold text-primary">28.4%</h3>
+</div>
+<p class="text-xs text-on-surface-variant mt-4">Targeting 30% for Q4 goal</p>
+</div>
+</section>
+<!-- Middle Section: Chart & Indicator -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Top Flips Bar Chart -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/15">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h4 class="font-headline font-bold text-lg">Top 5 Flips</h4>
+<p class="text-sm text-on-surface-variant">Highest return items by profit margin</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">trending_up</span>
+</div>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium">
+<span>iPhone 14 Pro Max</span>
+<span class="font-bold">$420 Profit</span>
+</div>
+<div class="w-full h-8 bg-surface-container-low rounded-lg overflow-hidden">
+<div class="h-full bg-primary rounded-r-lg" style="width: 100%;"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium">
+<span>Samsung S22 Ultra</span>
+<span class="font-bold">$310 Profit</span>
+</div>
+<div class="w-full h-8 bg-surface-container-low rounded-lg overflow-hidden">
+<div class="h-full bg-primary/80 rounded-r-lg" style="width: 75%;"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium">
+<span>Google Pixel 7 Pro</span>
+<span class="font-bold">$285 Profit</span>
+</div>
+<div class="w-full h-8 bg-surface-container-low rounded-lg overflow-hidden">
+<div class="h-full bg-primary/60 rounded-r-lg" style="width: 68%;"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium">
+<span>iPhone 13 Mini</span>
+<span class="font-bold">$190 Profit</span>
+</div>
+<div class="w-full h-8 bg-surface-container-low rounded-lg overflow-hidden">
+<div class="h-full bg-primary/40 rounded-r-lg" style="width: 45%;"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium">
+<span>iPad Air M1</span>
+<span class="font-bold">$155 Profit</span>
+</div>
+<div class="w-full h-8 bg-surface-container-low rounded-lg overflow-hidden">
+<div class="h-full bg-primary/20 rounded-r-lg" style="width: 38%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Price Lag Indicator -->
+<div class="bg-primary text-white p-8 rounded-xl shadow-xl flex flex-col relative overflow-hidden">
+<div class="z-10">
+<h4 class="font-headline font-bold text-lg text-primary-fixed">Market Price Lag</h4>
+<p class="text-sm text-on-primary-container mb-12">Average deviation from MSRP</p>
+<div class="flex flex-col items-center justify-center py-4">
+<div class="relative w-40 h-40 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-white/10" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="132" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-black font-headline tracking-tighter">70%</span>
+<span class="text-[10px] font-label uppercase tracking-widest text-on-primary-container">Critical Lag</span>
+</div>
+</div>
+</div>
+<div class="mt-8 space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-xs text-on-primary-container">Your prices are optimized for speed</span>
+</div>
+<button class="w-full py-3 bg-secondary text-white font-bold rounded-xl text-sm shadow-lg shadow-secondary/20 hover:scale-[0.98] transition-all">
+                                Update Pricing Engine
+                            </button>
+</div>
+</div>
+<!-- Abstract texture background -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/5 rounded-full blur-3xl"></div>
+</div>
+</section>
+<!-- Bottom Section: Stock Aging List -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/15 overflow-hidden">
+<div class="p-8 border-b border-surface-container">
+<div class="flex justify-between items-center">
+<div>
+<h4 class="font-headline font-bold text-lg">Stock Aging Monitor</h4>
+<p class="text-sm text-on-surface-variant">Action needed for items stale over 30 days</p>
+</div>
+<button class="text-sm font-bold text-secondary hover:underline underline-offset-4 px-4 py-2">View Full Inventory</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-xs font-label uppercase tracking-widest text-on-surface-variant bg-surface-container-low/50">
+<th class="px-8 py-4 font-semibold">Product Entity</th>
+<th class="px-8 py-4 font-semibold">Days in Stock</th>
+<th class="px-8 py-4 font-semibold">Cost Basis</th>
+<th class="px-8 py-4 font-semibold text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">smartphone</span>
+</div>
+<div>
+<p class="font-bold text-sm">iPhone 14 Pro</p>
+<p class="text-xs text-on-surface-variant">Space Black • 256GB</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 font-body text-sm font-medium">8 Days</td>
+<td class="px-8 py-5 font-body text-sm">$890.00</td>
+<td class="px-8 py-5 text-right">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-secondary-container/20 text-secondary">Healthy</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">smartphone</span>
+</div>
+<div>
+<p class="font-bold text-sm">Samsung Galaxy S22</p>
+<p class="text-xs text-on-surface-variant">Phantom White • 128GB</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 font-body text-sm font-medium">22 Days</td>
+<td class="px-8 py-5 font-body text-sm">$540.00</td>
+<td class="px-8 py-5 text-right">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-700">Warning</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">laptop_mac</span>
+</div>
+<div>
+<p class="font-bold text-sm">MacBook Air M2</p>
+<p class="text-xs text-on-surface-variant">Midnight • 8GB/256GB</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 font-body text-sm font-medium">35 Days</td>
+<td class="px-8 py-5 font-body text-sm">$920.00</td>
+<td class="px-8 py-5 text-right">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-tertiary-fixed/30 text-on-tertiary-container">Critical</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-low rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">tablet_android</span>
+</div>
+<div>
+<p class="font-bold text-sm">Google Pixel 7</p>
+<p class="text-xs text-on-surface-variant">Lemongrass • 128GB</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5 font-body text-sm font-medium">4 Days</td>
+<td class="px-8 py-5 font-body text-sm">$410.00</td>
+<td class="px-8 py-5 text-right">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-secondary-container/20 text-secondary">Healthy</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<!-- Mobile Bottom Navigation -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full h-20 bg-[#f7f9fb]/90 dark:bg-[#091426]/90 backdrop-blur-xl z-50 flex justify-around items-center px-4 pb-safe shadow-[0_-4px_20px_0_rgba(0,0,0,0.04)] border-t border-[#1e293b]/5 dark:border-[#f7f9fb]/5 rounded-t-3xl">
+<a class="flex flex-col items-center justify-center bg-[#091426] dark:bg-[#f7f9fb] text-white dark:text-[#091426] rounded-2xl w-14 h-14 scale-110 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[8px] font-headline font-bold uppercase tracking-widest mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1e293b]/50 dark:text-[#f7f9fb]/50 active:bg-[#f2f4f6] dark:active:bg-[#1e293b] rounded-2xl w-14 h-14 transition-all" href="#">
+<span class="material-symbols-outlined">calculate</span>
+<span class="text-[8px] font-headline font-bold uppercase tracking-widest mt-0.5">Calc</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1e293b]/50 dark:text-[#f7f9fb]/50 active:bg-[#f2f4f6] dark:active:bg-[#1e293b] rounded-2xl w-14 h-14 transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[8px] font-headline font-bold uppercase tracking-widest mt-0.5">Stock</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1e293b]/50 dark:text-[#f7f9fb]/50 active:bg-[#f2f4f6] dark:active:bg-[#1e293b] rounded-2xl w-14 h-14 transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[8px] font-headline font-bold uppercase tracking-widest mt-0.5">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1e293b]/50 dark:text-[#f7f9fb]/50 active:bg-[#f2f4f6] dark:active:bg-[#1e293b] rounded-2xl w-14 h-14 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[8px] font-headline font-bold uppercase tracking-widest mt-0.5">Specs</span>
+</a>
+</nav>
+</body></html>

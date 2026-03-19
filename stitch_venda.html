@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlipCalc - New Sale Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "surface-bright": "#f7f9fb",
+              "inverse-surface": "#2d3133",
+              "surface-container-high": "#e6e8ea",
+              "surface-container-highest": "#e0e3e5",
+              "tertiary-fixed": "#ffdadb",
+              "on-tertiary-fixed-variant": "#92002a",
+              "primary-fixed": "#d8e3fb",
+              "surface-container-lowest": "#ffffff",
+              "outline-variant": "#c5c6cd",
+              "tertiary-container": "#590016",
+              "on-primary": "#ffffff",
+              "secondary-fixed-dim": "#4edea3",
+              "tertiary-fixed-dim": "#ffb2b7",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed-variant": "#3c475a",
+              "error": "#ba1a1a",
+              "on-surface": "#191c1e",
+              "surface-container-low": "#f2f4f6",
+              "primary-container": "#1e293b",
+              "on-error": "#ffffff",
+              "surface-dim": "#d8dadc",
+              "primary": "#091426",
+              "background": "#f7f9fb",
+              "on-secondary-fixed-variant": "#005236",
+              "surface-variant": "#e0e3e5",
+              "secondary": "#006c49",
+              "inverse-primary": "#bcc7de",
+              "on-primary-fixed": "#111c2d",
+              "on-secondary-container": "#00714d",
+              "on-secondary": "#ffffff",
+              "on-error-container": "#93000a",
+              "surface": "#f7f9fb",
+              "on-tertiary-container": "#ff4e69",
+              "outline": "#75777d",
+              "surface-container": "#eceef0",
+              "secondary-fixed": "#6ffbbe",
+              "on-secondary-fixed": "#002113",
+              "primary-fixed-dim": "#bcc7de",
+              "secondary-container": "#6cf8bb",
+              "on-primary-container": "#8590a6",
+              "inverse-on-surface": "#eff1f3",
+              "tertiary": "#330009",
+              "on-tertiary-fixed": "#40000d",
+              "surface-tint": "#545f73",
+              "on-surface-variant": "#45474c",
+              "on-background": "#191c1e"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      body { -webkit-font-smoothing: antialiased; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 w-full z-50 bg-[#f7f9fb]/80 backdrop-blur-xl shadow-sm flex justify-between items-center px-6 h-16">
+<div class="flex items-center gap-4">
+<span class="text-xl font-extrabold text-[#091426] tracking-tighter font-headline">FlipCalc</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="text-[#64748b] hover:text-[#091426] transition-colors font-headline font-bold text-sm" href="#">Dashboard</a>
+<a class="text-[#64748b] hover:text-[#091426] transition-colors font-headline font-bold text-sm" href="#">Inventory</a>
+<a class="text-[#091426] font-bold font-headline text-sm" href="#">Sales</a>
+<a class="text-[#64748b] hover:text-[#091426] transition-colors font-headline font-bold text-sm" href="#">Calculator</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-[#f2f4f6] transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#091426]">notifications</span>
+</button>
+<button class="p-2 hover:bg-[#f2f4f6] transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#091426]">account_circle</span>
+</button>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex flex-col p-6 gap-2 h-[calc(100vh-64px)] w-64 bg-[#f7f9fb] sticky top-16">
+<div class="mb-8 px-2">
+<p class="font-headline text-sm font-bold text-primary">Sales Manager</p>
+<p class="text-xs text-on-surface-variant">FlipCalc Pro</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#64748b] hover:bg-[#f2f4f6] rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#64748b] hover:bg-[#f2f4f6] rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-['Inter'] text-sm font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-[#ffffff] text-[#091426] shadow-sm rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-['Inter'] text-sm font-medium">Sales</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#64748b] hover:bg-[#f2f4f6] rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">calculate</span>
+<span class="font-['Inter'] text-sm font-medium">Calculator</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#64748b] hover:bg-[#f2f4f6] rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto">
+<button class="w-full py-4 bg-primary text-white rounded-xl font-headline font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/10 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add</span>
+                    New Sale
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-4 md:p-8 bg-surface-container-low max-w-7xl mx-auto w-full">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-xs font-label uppercase tracking-widest text-on-surface-variant mb-4">
+<span>Dashboard</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span>Sales</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-primary font-bold">New Sale Registration</span>
+</div>
+<!-- Page Header -->
+<div class="mb-8">
+<h1 class="text-3xl md:text-4xl font-headline font-extrabold text-primary tracking-tight">Record a Sale</h1>
+<p class="text-on-surface-variant mt-2">Enter the transaction details to update your inventory and profit metrics.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-24 md:pb-8">
+<!-- Left Column: Form Sections -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Customer Data Card -->
+<section class="bg-surface-container-lowest rounded-[1.5rem] p-6 md:p-8 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<h2 class="text-xl font-headline font-bold text-primary">Customer Information</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Customer Name</label>
+<input class="w-full px-4 py-3 bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl text-on-surface placeholder:text-outline-variant transition-all" placeholder="e.g. John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Lead Source</label>
+<select class="w-full px-4 py-3 bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl text-on-surface transition-all appearance-none">
+<option disabled="" selected="" value="">Select channel</option>
+<option>Facebook</option>
+<option>OLX</option>
+<option>Instagram</option>
+<option>WhatsApp</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Sale Details Card -->
+<section class="bg-surface-container-lowest rounded-[1.5rem] p-6 md:p-8 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+</div>
+<h2 class="text-xl font-headline font-bold text-primary">Transaction Details</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Sale Date</label>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl text-on-surface transition-all" type="date"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Item Sold (From Stock)</label>
+<select class="w-full px-4 py-3 bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl text-on-surface transition-all appearance-none">
+<option disabled="" selected="" value="">Select from active stock</option>
+<option>iPhone 14 Pro - Space Gray (256GB)</option>
+<option>MacBook Air M2 - Silver (16GB RAM)</option>
+<option>PlayStation 5 Console - Disk Edition</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Final Sale Price</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-medium">$</span>
+<input class="w-full pl-8 pr-4 py-3 bg-surface-container-low border-0 focus:ring-2 focus:ring-secondary rounded-xl text-on-surface transition-all font-semibold" placeholder="0.00" step="0.01" type="number"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label font-bold text-on-surface-variant uppercase tracking-wider">Payment Method</label>
+<select class="w-full px-4 py-3 bg-surface-container-low border-0 focus:ring-2 focus:ring-primary rounded-xl text-on-surface transition-all appearance-none">
+<option disabled="" selected="" value="">Select method</option>
+<option>Cash</option>
+<option>Pix</option>
+<option>Credit Card</option>
+<option>Debit Card</option>
+<option>Installments</option>
+</select>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Financial Summary -->
+<div class="lg:col-span-4 space-y-6">
+<section class="bg-primary text-white rounded-[1.5rem] p-6 md:p-8 sticky top-24 shadow-xl shadow-primary/10">
+<h3 class="text-lg font-headline font-bold mb-8 flex items-center justify-between">
+                            Financial Summary
+                            <span class="material-symbols-outlined opacity-50">insights</span>
+</h3>
+<div class="space-y-6">
+<div class="flex justify-between items-center opacity-80">
+<span class="text-sm font-label uppercase tracking-widest">Original Cost</span>
+<span class="font-body font-semibold">$ 850.00</span>
+</div>
+<div class="flex justify-between items-center opacity-80">
+<span class="text-sm font-label uppercase tracking-widest">Sale Price</span>
+<span class="font-body font-semibold">$ 1,200.00</span>
+</div>
+<div class="flex justify-between items-center opacity-80">
+<span class="text-sm font-label uppercase tracking-widest">Fees &amp; Costs</span>
+<span class="font-body font-semibold text-error-container">-$ 42.00</span>
+</div>
+<div class="pt-6 border-t border-white/10 mt-6">
+<label class="text-xs font-label font-bold uppercase tracking-widest opacity-60">Estimated Net Profit</label>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="text-4xl font-headline font-extrabold text-secondary-fixed">$ 308.00</span>
+<span class="text-sm font-label font-bold text-secondary-fixed bg-secondary-fixed/10 px-2 py-0.5 rounded-full">+36%</span>
+</div>
+</div>
+</div>
+<div class="mt-10 space-y-3">
+<button class="w-full py-4 bg-secondary text-on-secondary rounded-xl font-headline font-bold flex items-center justify-center gap-2 shadow-lg shadow-secondary/20 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">check_circle</span>
+                                Confirm Sale
+                            </button>
+<button class="w-full py-4 bg-white/5 text-white hover:bg-white/10 rounded-xl font-headline font-bold transition-colors">
+                                Cancel
+                            </button>
+</div>
+<!-- Mini Trend/Sparkline Visualization -->
+<div class="mt-8">
+<div class="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed w-[72%]"></div>
+</div>
+<p class="text-[10px] mt-2 font-label uppercase opacity-50 text-center">Profit target reached for this item</p>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full h-20 bg-[#f7f9fb]/90 backdrop-blur-md flex justify-around items-center px-6 pb-safe md:hidden shadow-[0_-4px_20px_0_rgba(0,0,0,0.04)] rounded-t-3xl z-50">
+<a class="flex flex-col items-center justify-center text-[#64748b] p-2" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Inter'] text-[10px] font-semibold uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#1e293b] text-white rounded-2xl p-3 mb-2 scale-110" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="hidden">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#64748b] p-2" href="#">
+<span class="material-symbols-outlined">calculate</span>
+<span class="font-['Inter'] text-[10px] font-semibold uppercase tracking-widest mt-1">Calc</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#64748b] p-2" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[10px] font-semibold uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

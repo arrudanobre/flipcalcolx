@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlipCalc | Profit Calculator</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#ffb2b7",
+              "inverse-surface": "#2d3133",
+              "tertiary-container": "#590016",
+              "surface-container-lowest": "#ffffff",
+              "inverse-on-surface": "#eff1f3",
+              "surface-dim": "#d8dadc",
+              "surface-bright": "#f7f9fb",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#1e293b",
+              "inverse-primary": "#bcc7de",
+              "surface": "#f7f9fb",
+              "secondary-fixed-dim": "#4edea3",
+              "tertiary": "#330009",
+              "on-secondary-fixed-variant": "#005236",
+              "surface-container": "#eceef0",
+              "outline": "#75777d",
+              "error": "#ba1a1a",
+              "on-surface": "#191c1e",
+              "tertiary-fixed": "#ffdadb",
+              "error-container": "#ffdad6",
+              "on-primary-container": "#8590a6",
+              "surface-container-high": "#e6e8ea",
+              "on-primary-fixed": "#111c2d",
+              "secondary-container": "#6cf8bb",
+              "secondary": "#006c49",
+              "on-primary-fixed-variant": "#3c475a",
+              "primary": "#091426",
+              "on-tertiary-container": "#ff4e69",
+              "on-secondary-fixed": "#002113",
+              "on-tertiary-fixed": "#40000d",
+              "surface-tint": "#545f73",
+              "background": "#f7f9fb",
+              "surface-container-highest": "#e0e3e5",
+              "surface-variant": "#e0e3e5",
+              "surface-container-low": "#f2f4f6",
+              "on-surface-variant": "#45474c",
+              "on-background": "#191c1e",
+              "on-secondary-container": "#00714d",
+              "primary-fixed-dim": "#bcc7de",
+              "on-primary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff",
+              "on-error": "#ffffff",
+              "primary-fixed": "#d8e3fb",
+              "outline-variant": "#c5c6cd",
+              "secondary-fixed": "#6ffbbe",
+              "on-tertiary-fixed-variant": "#92002a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- Desktop Side Navigation -->
+<aside class="fixed left-0 top-0 h-screen p-6 flex flex-col w-64 hidden lg:flex bg-[#f2f4f6] dark:bg-[#091426] z-50">
+<div class="mb-10 px-2">
+<h1 class="font-['Manrope'] font-black text-2xl text-[#091426] dark:text-[#f7f9fb]">FlipCalc</h1>
+<p class="text-xs font-label uppercase tracking-widest text-on-primary-container mt-1">Precision Curator</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-[#1e293b]/70 dark:text-[#f7f9fb]/70 hover:bg-white/50 dark:hover:bg-[#1e293b]/50 transition-all duration-200 ease-in-out font-['Inter'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+        </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-[#1e293b] text-[#091426] dark:text-[#f7f9fb] rounded-xl shadow-sm transition-all duration-200 ease-in-out font-['Inter'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined">calculate</span> Calculator
+        </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1e293b]/70 dark:text-[#f7f9fb]/70 hover:bg-white/50 dark:hover:bg-[#1e293b]/50 transition-all duration-200 ease-in-out font-['Inter'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined">inventory_2</span> Inventory
+        </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1e293b]/70 dark:text-[#f7f9fb]/70 hover:bg-white/50 dark:hover:bg-[#1e293b]/50 transition-all duration-200 ease-in-out font-['Inter'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined">history</span> History
+        </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1e293b]/70 dark:text-[#f7f9fb]/70 hover:bg-white/50 dark:hover:bg-[#1e293b]/50 transition-all duration-200 ease-in-out font-['Inter'] font-medium text-sm" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+        </a>
+</nav>
+<div class="mt-auto p-4 bg-surface-container rounded-2xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden">
+<img alt="Profile" data-alt="User profile avatar image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaLn8FEjTzZT-O9HLmKOglO9-b8t6wPgx72Z_PVXlhqQ0w46in8F3pk3ZG4JstfDPE_7tWMZ_W329kPg2xckU5eM2jgnHLmMsE2ysWY-YPJ3zssrxgoJ2soVCXfK8GiDLZd37a6Y4QH5qvDqG5MwIN9h1pF5x-TVmODl3ct6qdHKz2s6C6XrkldfkL53xMakF9300oef6KY7_Zgo2-CES4R_Oby76HHgI56v12hn8lIrIHR-qCoQ-l5AYan1hD7A0C5jUh6rC9SsI"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Alex Rivera</p>
+<p class="text-[10px] text-on-surface-variant font-medium">PRO ACCOUNT</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 min-h-screen pb-32 lg:pb-12">
+<!-- Mobile Header -->
+<header class="fixed top-0 w-full z-50 lg:hidden flex justify-between items-center px-6 h-16 bg-[#f7f9fb]/80 backdrop-blur-md border-b border-[#1e293b]/10">
+<span class="text-xl font-extrabold text-[#091426] tracking-tighter">FlipCalc</span>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">search</span>
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden border-2 border-white shadow-sm">
+<img alt="Profile" data-alt="User profile avatar thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwgFSS6y4j6gTdFLki-mKIhiz3YJkEvyvD59PnOkplq4BbeTfeLvkVHEaJKZ2FVbzCKURTNC3_5TjS3w5jpE7MC9MFKwgVkcEgVTvPpLuBIqTm-H_gI4pgJ0UaythtMQrlKo_W1SFOuGi_Dy9R5pJyscnpm0svX-5oh3YHXtlVM_3LWVHvGJyflXYDIFk7fWG4MRu4VwBqX8PAXBvfsoz5BB0EoxAnNnRLjMJJJnTwbeVSyg8-DbRkECiF2wv0n2VasPlQJYN3Zk8"/>
+</div>
+</div>
+</header>
+<!-- Canvas Content -->
+<div class="px-6 pt-24 lg:pt-12 max-w-7xl mx-auto">
+<!-- Page Title Area -->
+<div class="mb-8 lg:flex lg:items-end lg:justify-between">
+<div>
+<h2 class="font-headline font-extrabold text-3xl lg:text-4xl text-primary tracking-tight">Profit Calculator</h2>
+<p class="text-on-surface-variant font-body mt-1">Real-time electronics market analysis.</p>
+</div>
+<div class="hidden lg:flex gap-3">
+<button class="px-6 py-2.5 bg-surface-container-high text-on-surface rounded-xl font-semibold text-sm hover:bg-surface-container-highest transition-colors">
+                    Clear Analysis
+                </button>
+<button class="px-6 py-2.5 bg-primary text-white rounded-xl font-semibold text-sm hover:opacity-90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">history</span> Load Previous
+                </button>
+</div>
+</div>
+<!-- Bento Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Input Column -->
+<div class="lg:col-span-7 space-y-6">
+<!-- Product Identity Card -->
+<section class="bg-surface-container-low p-6 rounded-3xl">
+<h3 class="font-headline font-bold text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">devices</span>
+                        Device Details
+                    </h3>
+<div class="space-y-4">
+<div>
+<label class="text-[11px] font-label font-bold uppercase tracking-wider text-on-surface-variant mb-1.5 block">Product Name</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl p-4 text-primary font-medium focus:ring-2 focus:ring-secondary/20 placeholder:text-outline-variant" placeholder="e.g. iPhone 15 Pro Max 256GB" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-[11px] font-label font-bold uppercase tracking-wider text-on-surface-variant mb-1.5 block">Purchase Price</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">$</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl p-4 pl-8 text-primary font-bold focus:ring-2 focus:ring-secondary/20" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div>
+<label class="text-[11px] font-label font-bold uppercase tracking-wider text-on-surface-variant mb-1.5 block">Target Margin %</label>
+<div class="relative">
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">%</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl p-4 pr-8 text-primary font-bold focus:ring-2 focus:ring-secondary/20" placeholder="20" type="number"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Extra Costs & Market Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Dynamic Extra Costs -->
+<section class="bg-white p-6 rounded-3xl shadow-sm">
+<h3 class="font-headline font-bold text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-on-tertiary-container">build</span>
+                            Extra Costs
+                        </h3>
+<div class="space-y-3">
+<div class="flex items-center gap-2 bg-surface-container-low p-3 rounded-xl">
+<input class="bg-transparent border-none p-0 text-sm font-medium w-full focus:ring-0" placeholder="Repair" type="text"/>
+<span class="text-on-surface-variant text-xs">$</span>
+<input class="bg-transparent border-none p-0 text-sm font-bold w-12 text-right focus:ring-0" placeholder="0" type="number"/>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low p-3 rounded-xl">
+<input class="bg-transparent border-none p-0 text-sm font-medium w-full focus:ring-0" placeholder="Cleaning" type="text"/>
+<span class="text-on-surface-variant text-xs">$</span>
+<input class="bg-transparent border-none p-0 text-sm font-bold w-12 text-right focus:ring-0" placeholder="0" type="number"/>
+</div>
+<button class="w-full py-2 border-2 border-dashed border-outline-variant text-on-surface-variant text-xs font-bold rounded-xl flex items-center justify-center gap-1 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">add</span> ADD COST
+                            </button>
+</div>
+</section>
+<!-- Market References -->
+<section class="bg-white p-6 rounded-3xl shadow-sm">
+<h3 class="font-headline font-bold text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+                            Market Price
+                        </h3>
+<div class="space-y-3">
+<!-- REF 1 -->
+<div class="space-y-2 p-3 bg-surface-container-low rounded-xl">
+<div class="flex justify-between items-center">
+<label class="text-[9px] font-black text-outline uppercase tracking-tighter">REF 1</label>
+<div class="flex gap-2">
+<button class="w-6 h-6 rounded-full flex items-center justify-center bg-white text-[8px] font-bold text-[#37ecad] border border-transparent hover:border-[#37ecad] transition-all" title="OLX">O</button>
+<button class="w-6 h-6 rounded-full flex items-center justify-center bg-[#fff159] text-[8px] font-bold text-[#333] border border-transparent hover:border-[#333] transition-all" title="Mercado Livre">M</button>
+<button class="w-6 h-6 rounded-full flex items-center justify-center bg-[#1877F2] text-white border border-transparent hover:border-white transition-all" title="Facebook Marketplace">
+<span class="material-symbols-outlined text-[14px]">storefront</span>
+</button>
+</div>
+</div>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold text-xs">$</span>
+<input class="w-full bg-white border-none rounded-lg py-2 pl-7 text-sm font-bold focus:ring-2 focus:ring-secondary/20" placeholder="Price 1" type="number"/>
+</div>
+</div>
+<!-- REF 2 -->
+<div class="space-y-2 p-3 bg-surface-container-low rounded-xl">
+<div class="flex justify-between items-center">
+<label class="text-[9px] font-black text-outline uppercase tracking-tighter">REF 2</label>
+<div class="flex gap-2">
+<button class="w-6 h-6 rounded-full flex items-center justify-center bg-white text-[8px] font-bold text-[#37ecad] border border-transparent hover:border-[#37ecad] transition-all" title="OLX">O</button>
+<button class="w-6 h-6 rounded-full flex items-center justify-center bg-[#fff159] text-[8px] font-bold text-[#333] border border-transparent hover:border-[#333] transition-all selected ring-2 ring-secondary" title="Mercado Livre">M</button>
+<button class="w-6 h-6 rounded-full flex items-center justify-center bg-[#1877F2] text-white border border-transparent hover:border-white transition-all" title="Facebook Marketplace">
+<span class="material-symbols-outlined text-[14px]">storefront</span>
+</button>
+</div>
+</div>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold text-xs">$</span>
+<input class="w-full bg-white border-none rounded-lg py-2 pl-7 text-sm font-bold focus:ring-2 focus:ring-secondary/20" placeholder="Price 2" type="number"/>
+</div>
+</div>
+<!-- REF 3 -->
+<div class="space-y-2 p-3 bg-surface-container-low rounded-xl">
+<div class="flex justify-between items-center">
+<label class="text-[9px] font-black text-outline uppercase tracking-tighter">REF 3</label>
+<div class="flex gap-2">
+<button class="w-6 h-6 rounded-full flex items-center justify-center bg-white text-[8px] font-bold text-[#37ecad] border border-transparent hover:border-[#37ecad] transition-all" title="OLX">O</button>
+<button class="w-6 h-6 rounded-full flex items-center justify-center bg-[#fff159] text-[8px] font-bold text-[#333] border border-transparent hover:border-[#333] transition-all" title="Mercado Livre">M</button>
+<button class="w-6 h-6 rounded-full flex items-center justify-center bg-[#1877F2] text-white border-2 border-secondary ring-2 ring-secondary/20 transition-all" title="Facebook Marketplace">
+<span class="material-symbols-outlined text-[14px]">storefront</span>
+</button>
+</div>
+</div>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold text-xs">$</span>
+<input class="w-full bg-white border-none rounded-lg py-2 pl-7 text-sm font-bold focus:ring-2 focus:ring-secondary/20" placeholder="Price 3" type="number"/>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Analysis/Results Column -->
+<div class="lg:col-span-5 space-y-6">
+<!-- Verdict Badge & Core Result -->
+<div class="bg-primary rounded-[2.5rem] p-8 text-white relative overflow-hidden">
+<!-- Abstract glow background -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-secondary opacity-20 blur-[80px]"></div>
+<div class="relative z-10">
+<span class="px-4 py-1.5 bg-secondary text-white rounded-full text-[10px] font-black tracking-widest uppercase inline-block mb-6 shadow-lg shadow-secondary/20">
+                            Excellent Deal
+                        </span>
+<p class="font-label text-on-primary-container text-xs uppercase tracking-widest font-bold mb-2">Estimated Net Profit</p>
+<h4 class="font-headline font-extrabold text-6xl tracking-tighter mb-8">$342.50</h4>
+<div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10">
+<div>
+<p class="text-on-primary-container text-[10px] font-bold uppercase tracking-widest mb-1">Profit Margin</p>
+<p class="text-2xl font-black text-secondary-fixed">24.8%</p>
+</div>
+<div>
+<p class="text-on-primary-container text-[10px] font-bold uppercase tracking-widest mb-1">Avg Sale Price</p>
+<p class="text-2xl font-black">$1,380</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Insights (Moved from bottom to prominent position) -->
+<div class="bg-white p-6 rounded-3xl shadow-sm border border-surface-container-highest">
+<p class="text-[11px] font-label font-bold uppercase tracking-wider text-on-surface-variant mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">analytics</span>
+                        Pricing Breakdown
+                    </p>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant font-medium">Gross Cost</span>
+<span class="font-bold text-primary">$1,037.50</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant font-medium">Market Average</span>
+<span class="font-bold text-primary">$1,380.00</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-4">
+<div class="bg-secondary h-full w-[75%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Max Purchase Suggestion -->
+<div class="bg-secondary-container/30 border border-secondary/10 p-6 rounded-3xl">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-secondary shadow-sm">
+<span class="material-symbols-outlined text-3xl">target</span>
+</div>
+<div>
+<h5 class="text-on-secondary-container font-bold text-sm">Target Margin Buy-In</h5>
+<p class="text-on-secondary-container/70 text-xs mb-3">To maintain your desired 20% margin, your max purchase price is:</p>
+<p class="text-3xl font-black text-secondary font-headline">$985.00</p>
+</div>
+</div>
+</div>
+<!-- Card Rates Section -->
+<div class="bg-white p-6 rounded-3xl shadow-sm border border-surface-container-highest">
+<h5 class="text-[11px] font-label font-bold uppercase tracking-wider text-on-surface-variant mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">credit_card</span>
+                        Estimated Selling Price (Card Rates)
+                    </h5>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-primary">Debit Card</span>
+<span class="text-[10px] text-on-surface-variant">Fee: 2%</span>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-primary">$1,407.60</p>
+<p class="text-[10px] text-on-surface-variant font-medium uppercase">Net: $1,380.00</p>
+</div>
+</div>
+<div class="h-px bg-surface-container w-full"></div>
+<div class="flex justify-between items-center">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-primary">Credit Card</span>
+<span class="text-[10px] text-on-surface-variant">Fee: 5%</span>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-primary">$1,452.63</p>
+<p class="text-[10px] text-on-surface-variant font-medium uppercase">Net: $1,380.00</p>
+</div>
+</div>
+<div class="h-px bg-surface-container w-full"></div>
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-primary">Installments</span>
+<span class="text-[10px] text-on-surface-variant uppercase font-medium">Max 6x Plan</span>
+</div>
+<div class="text-right flex flex-col items-end">
+<p class="text-lg font-black text-primary">6x of $242.10</p>
+<span class="mt-1 px-2 py-0.5 bg-secondary/10 text-secondary text-[9px] font-black rounded-full uppercase tracking-wider border border-secondary/20">
+                                    Margin Protected
+                                </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Stack -->
+<div class="space-y-4">
+<button class="w-full bg-primary text-white py-5 rounded-2xl font-bold text-lg hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">inventory_2</span>
+                        Add to Stock
+                    </button>
+<button class="w-full bg-white text-primary border border-surface-container-highest py-5 rounded-2xl font-bold text-lg hover:bg-surface-container-low transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">save</span>
+                        Save Analysis
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full h-20 flex justify-around items-center px-4 pb-safe lg:hidden bg-[#f7f9fb]/90 backdrop-blur-xl z-50 rounded-t-3xl border-t border-[#1e293b]/5 shadow-[0_-4px_20px_0_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center text-[#1e293b]/50" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-[10px] font-semibold uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#091426] text-white rounded-2xl w-14 h-14 scale-110 shadow-lg" href="#">
+<span class="material-symbols-outlined">calculate</span>
+<span class="font-['Inter'] text-[10px] font-semibold uppercase tracking-widest mt-0.5">Calc</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1e293b]/50" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-['Inter'] text-[10px] font-semibold uppercase tracking-widest mt-1">Stock</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1e293b]/50" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-['Inter'] text-[10px] font-semibold uppercase tracking-widest mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1e293b]/50" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-[10px] font-semibold uppercase tracking-widest mt-1">Specs</span>
+</a>
+</nav>
+</body></html>

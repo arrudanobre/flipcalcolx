@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 98%; /* #f7f9fb */
+    --foreground: 216 9% 11%; /* #191c1e */
+
+    --card: 0 0% 100%; /* #ffffff */
+    --card-foreground: 216 9% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 9% 11%;
+
+    --primary: 217 62% 9%; /* #091426 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 161 100% 21%; /* #006c49 */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 96%; /* #f2f4f6 */
+    --muted-foreground: 223 5% 28%; /* #45474c */
+
+    --accent: 210 20% 96%;
+    --accent-foreground: 216 9% 11%;
+
+    --destructive: 0 84% 42%; /* ba1a1a */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 228 12% 79%; /* #c5c6cd */
+    --input: 228 12% 79%;
+    --ring: 217 62% 9%;
+
+    --radius: 1.5rem; /* rounded-xl */
+
+    /* Custom Surface Tiers */
+    --surface: 210 33% 98%;
+    --surface-container-low: 210 20% 96%;
+    --surface-container: 210 16% 93%;
+    --surface-container-high: 210 11% 91%;
+    --surface-container-lowest: 0 0% 100%;
+    
+    /* Semantic extensions */
+    --tertiary: 343 100% 10%; /* #330009 */
+    --tertiary-foreground: 0 0% 100%;
+    
+    --primary-container: 217 33% 17%; /* #1e293b */
+  }
+
+  /* Maintaining Light explicitly per DESIGN.md */
+  .dark {
+    --background: 210 33% 98%;
+    --foreground: 216 9% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 216 9% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 9% 11%;
+    --primary: 217 62% 9%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 161 100% 21%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 223 5% 28%;
+    --accent: 210 20% 96%;
+    --accent-foreground: 216 9% 11%;
+    --destructive: 0 84% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 228 12% 79%;
+    --input: 228 12% 79%;
+    --ring: 217 62% 9%;
+    
+    --surface: 210 33% 98%;
+    --surface-container-low: 210 20% 96%;
+    --surface-container: 210 16% 93%;
+    --surface-container-high: 210 11% 91%;
+    --surface-container-lowest: 0 0% 100%;
+    --tertiary: 343 100% 10%;
+    --tertiary-foreground: 0 0% 100%;
+    --primary-container: 217 33% 17%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Ambient shadow utility per DESIGN.md */
+@layer utilities {
+  .shadow-ambient {
+    box-shadow: 0 20px 40px rgba(25, 28, 30, 0.04);
+  }
+}
